@@ -37,6 +37,8 @@ http:
           - Idempotency-Key
         accessControlExposeHeaders:
           - X-Request-ID
+          - ETag
+          - Idempotent-Replay
           - RateLimit-Limit
           - RateLimit-Remaining
           - RateLimit-Reset
