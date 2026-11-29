@@ -73,6 +73,36 @@ http:
         sourceCriterion:
           requestHeaderName: X-User-ID
 
+    # OSS Traefik does not emit RateLimit-* counters, so publish the static limit/policy
+    # on every response. A 429 also passes through errors-5xx, whose problem page restates
+    # Retry-After. Remaining/reset need a custom limiter; see API_SPEC §1.6.
+    ratelimit-headers-public:
+      headers:
+        customResponseHeaders:
+          RateLimit-Limit: "60"
+          RateLimit-Policy: "60;w=60"
+    ratelimit-headers-auth:
+      headers:
+        customResponseHeaders:
+          RateLimit-Limit: "30"
+          RateLimit-Policy: "30;w=60"
+    ratelimit-headers-user:
+      headers:
+        customResponseHeaders:
+          RateLimit-Limit: "600"
+          RateLimit-Policy: "600;w=60"
+
+    # Upstream failures become RFC 7807 JSON served by the web app.
+    errors-5xx:
+      errors:
+        status:
+          - "429"
+          - "502"
+          - "503"
+          - "504"
+        service: errorpage
+        query: "/api/problem/{status}"
+
     # Enabled in M1 once IAM exposes the verification endpoint.
     forwardauth-iam:
       forwardAuth:

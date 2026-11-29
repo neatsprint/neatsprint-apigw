@@ -40,3 +40,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://neatsprint-web:3000"
+    errorpage:
+      loadBalancer:
+        servers:
+          - url: "http://neatsprint-web:3000"
