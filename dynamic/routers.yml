@@ -12,7 +12,8 @@ http:
         Path(`/api/v1/auth/device-link/start`) ||
         Path(`/api/v1/auth/device-link/poll`) ||
         Path(`/api/v1/auth/.well-known/jwks.json`) ||
-        Path(`/api/v1/iam/invitations/accept`)
+        Path(`/api/v1/iam/invitations/accept`) ||
+        Path(`/api/v1/iam/invitations/preview`)
       entryPoints: [web]
       priority: 300
       middlewares: [cors, security-headers, compress, ratelimit-headers-auth, errors-5xx, ratelimit-auth]
