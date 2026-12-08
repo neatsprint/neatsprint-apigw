@@ -34,6 +34,7 @@ http:
           - Content-Type
           - X-Request-ID
           - X-Device-ID
+          - X-API-Key
           - Idempotency-Key
         accessControlExposeHeaders:
           - X-Request-ID
