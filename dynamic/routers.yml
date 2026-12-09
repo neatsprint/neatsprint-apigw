@@ -30,11 +30,14 @@ http:
       service: task
 
     # Browsers cannot send Authorization on a WebSocket; the single-use ticket is the auth.
+    # No IP rate limiter here: one upgrade consumes one ticket minted through the
+    # rate-limited HTTP API, and an office behind one NAT IP must still be able to open
+    # many sockets. Per-user concurrency is the service's concern, not the edge's.
     api-chat-ws:
       rule: "Path(`/api/v1/chat/ws`)"
       entryPoints: [web]
       priority: 300
-      middlewares: [cors, security-headers, compress, ratelimit-headers-auth, errors-5xx, ratelimit-auth]
+      middlewares: [cors, security-headers, compress, errors-5xx]
       service: chat
 
     api-iam:
